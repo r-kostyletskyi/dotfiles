@@ -29,6 +29,16 @@ export const KIRO_MODELS = [
     maxTokens: 32000,
   },
   {
+    id: "claude-opus-5.5",
+    name: "Claude Opus 5.5 (Kiro)",
+    reasoning: true,
+    thinking: KIRO_THINKING,
+    input: ["text", "image"] as any,
+    cost: ZERO_COST,
+    contextWindow: 1000000,
+    maxTokens: 32000,
+  },
+  {
     id: "claude-opus-5",
     name: "Claude Opus 5 (Kiro)",
     reasoning: true,
