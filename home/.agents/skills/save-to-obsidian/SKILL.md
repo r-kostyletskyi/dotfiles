@@ -13,7 +13,9 @@ Create a structured job-log note in the user's Obsidian vault summarizing the cu
 
 ## Obsidian Vault
 
-**Platform detection:** Before writing, determine the platform by checking `uname` or the OS environment:
+**Vault override:** If the `OBSIDIAN_VAULT` environment variable is set (check with `echo "$OBSIDIAN_VAULT"`), use it as the vault path and skip platform detection.
+
+**Platform detection:** Otherwise, determine the platform by checking `uname` or the OS environment:
 
 | Platform           | Vault path                             |
 | ------------------ | -------------------------------------- |
@@ -26,7 +28,7 @@ Detect platform first, then construct the full path for notes accordingly.
 
 ## Workflow
 
-1. **Detect platform**: Run `uname` to determine OS. Use macOS path if `Darwin`, WSL/Linux path otherwise.
+1. **Resolve vault**: Use `$OBSIDIAN_VAULT` if set. Otherwise run `uname` to determine OS and use the macOS path if `Darwin`, WSL/Linux path otherwise.
 
 2. **Ensure folder exists**: Create `Sessions/` folder if it doesn't exist yet.
 
