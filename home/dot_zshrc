@@ -13,3 +13,5 @@ if [[ -d "$_zshrc_dir" ]]; then
 fi
 
 unset _zshrc_dir _zshrc_file
+
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
