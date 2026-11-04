@@ -45,14 +45,20 @@ export default function (pi: ExtensionAPI) {
   // usage footer working from the very start of a session (the footer needs
   // `ui` captured as early as possible).
   pi.on("session_start", grabUi);
-  pi.on("session_start", (_event, ctx) => {
+  // omp changes the session id without a new session_start on /new, /resume,
+  // fork (session_switch) and branch (session_branch); rebind on each so
+  // streamSimple can resolve the runtime by the current id.
+  const bindSession = (_event: unknown, ctx: ExtensionContext) => {
     const sessionId = ctx.sessionManager.getSessionId();
     if (registeredSessionId && registeredSessionId !== sessionId) {
       sessionRuntimeRegistry.unregister(registeredSessionId, runtime);
     }
     registeredSessionId = sessionId;
     sessionRuntimeRegistry.register(sessionId, runtime);
-  });
+  };
+  pi.on("session_start", bindSession);
+  pi.on("session_switch", bindSession);
+  pi.on("session_branch", bindSession);
   pi.on("turn_start", grabUi);
   pi.on("message_start", grabUi);
   const getUi: UiGetter = () => latestUi;

@@ -13,11 +13,14 @@ function assert(condition: unknown, label: string): void {
 }
 
 const events: string[] = [];
+type Handler = (event: unknown, ctx: unknown) => unknown;
+const handlers = new Map<string, Handler[]>();
 const providers: Array<{ id: string; config: any }> = [];
 
 const pi = {
-  on(event: string, _handler: unknown) {
+  on(event: string, handler: Handler) {
     events.push(event);
+    handlers.set(event, [...(handlers.get(event) ?? []), handler]);
   },
   registerProvider(id: string, config: any) {
     providers.push({ id, config });
@@ -63,6 +66,40 @@ for (const event of [
   "session_shutdown",
 ]) {
   assert(events.includes(event), `the extension subscribes to ${event}`);
+}
+
+// /resume, /new, fork and branch change the omp session id without a new
+// session_start; streams for the new id must still resolve this runtime.
+const emit = async (event: string, sessionId: string) => {
+  const ctx = { sessionManager: { getSessionId: () => sessionId } };
+  for (const handler of handlers.get(event) ?? []) await handler({ type: event }, ctx);
+};
+const streamFor = (sessionId: string) => () =>
+  config.streamSimple(config.models[0], { messages: [] }, { sessionId });
+const resolveError = (run: () => unknown): string | undefined => {
+  try {
+    run();
+    return undefined;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+};
+
+await emit("session_start", "session-a");
+for (const [event, sessionId] of [
+  ["session_switch", "session-b"],
+  ["session_branch", "session-c"],
+] as const) {
+  const previous = event === "session_switch" ? "session-a" : "session-b";
+  await emit(event, sessionId);
+  assert(
+    resolveError(streamFor(previous))?.includes("No kiro-acp runtime registered"),
+    `${event} releases the previous session id`,
+  );
+  assert(
+    resolveError(streamFor(sessionId)) === undefined,
+    `${event} binds the runtime to the new session id`,
+  );
 }
 
 console.log("✓ all extension-load tests passed");
