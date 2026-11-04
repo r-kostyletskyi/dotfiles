@@ -1,0 +1,3 @@
+# Anthropic skills synced here by Claude Code (runtime, not source state).
+# Also hides them from Pi, which honors .gitignore when scanning skills.
+synced/
