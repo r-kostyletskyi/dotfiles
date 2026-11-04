@@ -6,7 +6,7 @@ theme:
   dark: titanium
 setupVersion: 2
 modelRoles:
-  default: opencode-go/glm-5.3-flash
+  default: kiro-acp/claude-sonnet-5.5:medium
   smol: openai-codex/gpt-5.6-luna
   advisor: openai-codex/gpt-5.6-sol
   plan: openai-codex/gpt-5.6-sol
