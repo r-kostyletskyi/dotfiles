@@ -89,6 +89,11 @@ repository.
 To add a shared skill, create
 `home/.agents/skills/<name>/SKILL.md`, then run `chezmoi apply`.
 
+`home/.agents/personal/APPEND_SYSTEM.md` holds personal instructions
+appended to the system prompt of Pi and of the `neacrys` Oh My Pi profile
+(`omp --profile neacrys`). The committed version is a template; the file
+explains how to replace it with your own and keep that out of git.
+
 ## Retired Pi extensions
 
 Retired personal extensions live under `home/dot_pi/agent/archive/` and are

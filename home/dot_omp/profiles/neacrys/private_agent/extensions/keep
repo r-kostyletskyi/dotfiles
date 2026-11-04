@@ -1,0 +1,1 @@
+# Ensures ~/.omp/profiles/neacrys/agent/extensions exists before the kiro-acp symlink.

@@ -1,0 +1,54 @@
+symbolPreset: nerd
+composer:
+  shape: box
+  tokenRate: true
+theme:
+  dark: titanium
+setupVersion: 2
+modelRoles:
+  smol: kiro-acp/claude-haiku-4.5
+  advisor: kiro-acp/claude-opus-5.5
+  plan: kiro-acp/claude-opus-5.5
+  commit: kiro-acp/claude-haiku-4.5:low
+  slow: kiro-acp/claude-opus-5.5
+  tiny: kiro-acp/claude-haiku-4.5:low
+  task: kiro-acp/claude-sonnet-5
+  judge: openrouter/~typesafe/jev-latest:auto
+  default: kiro-acp/claude-opus-5.5:high
+advisor:
+  enabled: false
+memory:
+  backend: local
+prewalk:
+  enabled: false
+compaction:
+  idleEnabled: true
+plan:
+  autosave: true
+checkpoint:
+  enabled: true
+vault:
+  enabled: true
+display:
+  cacheMissMarker: true
+  showTurnTime: true
+  showTokenUsage: true
+tui:
+  textSizing: true
+hideThinkingBlock: true
+read:
+  renderMarkdown: true
+lsp:
+  formatOnWrite: true
+  diagnosticsOnEdit: true
+  enabled: true
+task:
+  eager: always
+  prewalk: false
+  enableLsp: false
+edit:
+  modelVariants:
+    kiro-acp/: replace
+defaultThinkingLevel: medium
+dev:
+  autoqaConsent: granted
