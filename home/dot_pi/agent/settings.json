@@ -1,13 +1,15 @@
 {
   "defaultProvider": "kiro-acp",
-  "defaultModel": "claude-sonnet-5",
+  "defaultModel": "claude-opus-5.5",
   "packages": [
     "npm:pi-web-access",
     "npm:pi-autoname",
     "npm:pi-intercom",
     "npm:pi-prompt-template-model",
     "npm:pi-cursor-sdk",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:pi-mcp-adapter",
+    "npm:pi-image-tools"
   ],
   "lastChangelogVersion": "0.85.1",
   "hideThinkingBlock": true,

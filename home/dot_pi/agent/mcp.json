@@ -4,6 +4,37 @@
     "storybook": {
       "url": "http://localhost:6006/mcp",
       "directTools": false
+    },
+    "gitlab": {
+      "url": "https://gitlab.com/api/v4/mcp",
+      "auth": "oauth",
+      "directTools": false
+    },
+    "atlassian": {
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "directTools": [
+        "atlassianUserInfo",
+        "getAccessibleAtlassianResources",
+        "getConfluencePage",
+        "searchConfluenceUsingCql",
+        "getConfluenceSpaces",
+        "getPagesInConfluenceSpace",
+        "getConfluencePageFooterComments",
+        "getConfluencePageInlineComments",
+        "getConfluenceCommentChildren",
+        "getConfluencePageDescendants",
+        "getJiraIssue",
+        "getTransitionsForJiraIssue",
+        "getJiraIssueRemoteIssueLinks",
+        "getVisibleJiraProjects",
+        "getJiraProjectIssueTypesMetadata",
+        "getJiraIssueTypeMetaWithFields",
+        "searchJiraIssuesUsingJql",
+        "lookupJiraAccountId",
+        "getIssueLinkTypes",
+        "search",
+        "fetch"
+      ]
     }
   }
 }
