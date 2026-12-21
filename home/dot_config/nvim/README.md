@@ -34,7 +34,8 @@ Track progress with `:MasonToolsUpdate` or the Mason UI (`<leader>pm`).
 ## Plugin management
 
 Plugins are managed by Neovim's built-in `vim.pack`. The lockfile
-`nvim-pack-lock.json` is tracked in Git.
+`nvim-pack-lock.json` is tracked in Git as `.nvim-pack-lock.json`; the target is a
+symlink to it, so `vim.pack` updates show up in `git status`.
 
 Inspect pending updates without fetching:
 

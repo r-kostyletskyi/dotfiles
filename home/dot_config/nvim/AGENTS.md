@@ -123,7 +123,7 @@ lua/
     completion.lua    snippets + Blink setup
   defer.lua           event/VimEnter module loader
   pack.lua            vim.pack keymaps + build hooks
-nvim-pack-lock.json   lockfile (tracked in git)
+.nvim-pack-lock.json  lockfile (tracked in git; target is a symlink to it)
 ```
 
 ## Rules for agents
@@ -143,5 +143,6 @@ nvim-pack-lock.json   lockfile (tracked in git)
   NVIM_APPNAME=lazyvim nvim --headless '+qa'   # LazyVim
   ```
 - After non-trivial changes run `git diff --check`.
-- The lockfile (`nvim-pack-lock.json`) is tracked. Change it only when
+- The lockfile (source `.nvim-pack-lock.json`; `~/.config/nvim/nvim-pack-lock.json`
+  symlinks to it, so `vim.pack` writes land in the repo) is tracked. Change it only when
   deliberately adding/removing a plugin.

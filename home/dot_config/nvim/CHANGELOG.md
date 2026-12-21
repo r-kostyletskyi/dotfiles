@@ -44,6 +44,7 @@ Context: [AGENTS.md](AGENTS.md) · audit prompt: [PARITY-AUDIT-PROMPT.md](PARITY
 ### 2026-12-21
 
 - **Rust support.** `rust_analyzer` LSP with clippy as the check command, `rustfmt` via Conform (format on save), and `rust`/`toml` Treesitter parsers. rust-analyzer, rustfmt, and clippy come from rustup, not Mason, so they match the project toolchain. TOML (e.g. `Cargo.toml`) gets the `taplo` LSP and Conform formatter from Mason.
+- **Lockfile is a symlink.** `~/.config/nvim/nvim-pack-lock.json` now links to the source `.nvim-pack-lock.json`, so `vim.pack` updates land in the repo instead of a stale copy.
 
 ### 2026-09-29
 
