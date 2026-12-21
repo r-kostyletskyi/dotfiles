@@ -10,7 +10,7 @@
     "~/projects/personal/pi-kiro-acp",
     "~/projects/personal/pi-herdr-subagents"
   ],
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.7.0",
   "hideThinkingBlock": true,
   "compaction": {
     "enabled": true,
@@ -50,6 +50,6 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.6.0"
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.7.0"
   }
 }
