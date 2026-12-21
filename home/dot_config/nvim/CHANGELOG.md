@@ -41,6 +41,10 @@ Context: [AGENTS.md](AGENTS.md) · audit prompt: [PARITY-AUDIT-PROMPT.md](PARITY
 
 ## Iterative changes
 
+### 2026-12-21
+
+- **Rust support.** `rust_analyzer` LSP with clippy as the check command, `rustfmt` via Conform (format on save), and `rust`/`toml` Treesitter parsers. rust-analyzer, rustfmt, and clippy come from rustup, not Mason, so they match the project toolchain. TOML (e.g. `Cargo.toml`) gets the `taplo` LSP and Conform formatter from Mason.
+
 ### 2026-09-29
 
 - **Removed the `COMMANDS.md` cheatsheet.** The nvim `COMMANDS.md` and the

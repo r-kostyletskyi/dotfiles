@@ -178,6 +178,14 @@ local servers = {
     end,
   },
   angularls = {},
+  rust_analyzer = {
+    settings = {
+      ['rust-analyzer'] = {
+        check = { command = 'clippy' },
+      },
+    },
+  },
+  taplo = {},
   dockerls = {},
   docker_compose_language_service = {},
   eslint = {
@@ -309,7 +317,10 @@ local servers = {
 
 require('mason').setup {}
 
-local ensure_installed = vim.tbl_keys(servers)
+-- rust-analyzer comes from rustup so it matches the project toolchain.
+local ensure_installed = vim.tbl_filter(function(name)
+  return name ~= 'rust_analyzer'
+end, vim.tbl_keys(servers))
 vim.list_extend(ensure_installed, {
   'hadolint',
   'markdown-toc',
